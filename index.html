@@ -72,10 +72,22 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:6px}
   <h2>价格总览（元/分钟，含税）</h2>
   <table>
     <tr><th>套餐</th><th>720P</th><th>1080P</th><th>4K</th></tr>
-    <tr><td>简单</td><td>¥1,200</td><td>¥1,400</td><td>¥1,600</td></tr>
-    <tr><td>标准</td><td>¥3,900</td><td>¥4,300</td><td>¥4,700</td></tr>
-    <tr><td>复杂</td><td>¥9,200</td><td>¥10,000</td><td>¥10,900</td></tr>
+    <tr><td>简单</td><td>¥2,600</td><td>¥2,800</td><td>¥3,000</td></tr>
+    <tr><td>标准</td><td>¥10,500</td><td>¥10,900</td><td>¥11,300</td></tr>
+    <tr><td>复杂</td><td>¥22,900</td><td>¥23,800</td><td>¥24,700</td></tr>
   </table>
+</section>
+
+<section class="card">
+  <h2>超出修改轮次的收费（元/分钟/轮，含税）</h2>
+  <p class="hint">套餐价已包含固定轮次的修改。超出后每多改一轮，按成片分钟数收费</p>
+  <table>
+    <tr><th>套餐</th><th>包含</th><th>720P</th><th>1080P</th><th>4K</th></tr>
+    <tr><td>简单</td><td>1 轮</td><td>¥700</td><td>¥700</td><td>¥700</td></tr>
+    <tr><td>标准</td><td>2 轮</td><td>¥1,300</td><td>¥1,400</td><td>¥1,400</td></tr>
+    <tr><td>复杂</td><td>3 轮</td><td>¥2,000</td><td>¥2,100</td><td>¥2,300</td></tr>
+  </table>
+  <p class="hint" style="margin-top:10px;margin-bottom:0">一轮修改指客户把意见汇总后一次性提交，我们统一修改并交付一版。同一轮内零散追加的意见合并计算。</p>
 </section>
 
 <section class="card">
@@ -84,7 +96,8 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:6px}
   <div class="form">
     <label>成片时长（分钟）<input id="cMin" type="number" inputmode="decimal" min="0.5" step="0.5" value="1"></label>
     <label>清晰度<select id="cRes"><option value="0">720P</option><option value="1" selected>1080P</option><option value="2">4K</option></select></label>
-    <label style="grid-column:1/-1">套餐<select id="cTier"><option value="0">简单</option><option value="1" selected>标准</option><option value="2">复杂</option></select></label>
+    <label>预计修改轮次<input id="cRev" type="number" inputmode="numeric" min="0" step="1" value="2"></label>
+    <label>套餐<select id="cTier"><option value="0">简单</option><option value="1" selected>标准</option><option value="2">复杂</option></select></label>
   </div>
   <div class="result">
     <div class="s">预估费用（含税）</div>
@@ -109,7 +122,7 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:6px}
   <ul class="notes">
     <li>价格按成片时长计算，不足 1 分钟按 1 分钟计。</li>
     <li>修改指在已确认的脚本和分镜范围内调整。更换脚本、风格或大幅改动镜头，按新增工作量另行报价。</li>
-    <li>超出套餐包含的修改轮次，另行计费。</li>
+    <li>超出套餐包含的修改轮次，按上方“超出修改轮次的收费”表计费，开始修改前会先和您确认。</li>
     <li>不含真人演员、实拍素材、商用音乐和字体的版权费用，如需可代为采购。</li>
     <li>AI 生成内容存在随机性，我们会多次生成并挑选效果最好的镜头。</li>
   </ul>
@@ -122,9 +135,9 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:6px}
 (function(){
 var RES=["720P","1080P","4K"];
 var P=[
-  {n:"简单",q:[1200,1400,1600],fit:"产品展示、口播、氛围短片",inc:["单场景，1–2 个角色","镜头运动简单","含 1 轮修改","约 1–2 个工作日出首版"]},
-  {n:"标准",q:[3900,4300,4700],fit:"剧情短片、漫剧、品牌故事",inc:["多场景，3–5 个角色保持一致","有对白和动作戏","2 人团队协作","含 2 轮修改","约 3 个工作日出首版"],hot:1},
-  {n:"复杂",q:[9200,10000,10900],fit:"广告片、影视级短片",inc:["角色和产品高度一致","打斗、特效、复杂运镜","3 人团队协作","含 3 轮修改","约 4–5 个工作日出首版"]}
+  {n:"简单",q:[2600,2800,3000],x:[700,700,700],r:1,fit:"产品展示、口播、氛围短片",inc:["单场景，1–2 个角色","镜头运动简单","含 1 轮修改","约 1–2 个工作日出首版"]},
+  {n:"标准",q:[10500,10900,11300],x:[1300,1400,1400],r:2,fit:"剧情短片、漫剧、品牌故事",inc:["多场景，3–5 个角色保持一致","有对白和动作戏","2 人团队协作","含 2 轮修改","约 3 个工作日出首版"],hot:1},
+  {n:"复杂",q:[22900,23800,24700],x:[2000,2100,2300],r:3,fit:"广告片、影视级短片",inc:["角色和产品高度一致","打斗、特效、复杂运镜","3 人团队协作","含 3 轮修改","约 4–5 个工作日出首版"]}
 ];
 var res=1;
 function y(v){return "¥"+v.toLocaleString("zh-CN");}
@@ -135,15 +148,16 @@ function render(){
   }).join("");
   var m=Math.max(1,Math.ceil(parseFloat($("cMin").value)||1));
   var t=+$("cTier").value, r=+$("cRes").value, per=P[t].q[r];
-  var d=m>=3?0.9:1, tot=Math.ceil(per*m*d/100)*100;
-  $("cTotal").textContent=y(tot);
-  $("cDetail").textContent=P[t].n+" · "+RES[r]+" · "+y(per)+"/分钟 × "+m+" 分钟"+(d<1?" × 9 折":"");
+  var d=m>=3?0.9:1, base=Math.ceil(per*m*d/100)*100;
+  var rv=Math.max(0,Math.round(parseFloat($("cRev").value)||0)), over=Math.max(0,rv-P[t].r), ex=over*P[t].x[r]*m;
+  $("cTotal").textContent=y(base+ex);
+  $("cDetail").textContent=P[t].n+" · "+RES[r]+" · "+y(per)+"/分钟 × "+m+" 分钟"+(d<1?" × 9 折":"")+(over?" + 超出 "+over+" 轮修改 "+y(ex):" · 修改在包含的 "+P[t].r+" 轮内");
 }
 $("resSeg").addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return; res=+b.dataset.r;
   [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);}); render();
 });
-["cMin","cTier","cRes"].forEach(function(i){$(i).addEventListener("input",render);$(i).addEventListener("change",render);});
+["cMin","cTier","cRes","cRev"].forEach(function(i){$(i).addEventListener("input",render);$(i).addEventListener("change",render);});
 render();
 })();
 </script>
