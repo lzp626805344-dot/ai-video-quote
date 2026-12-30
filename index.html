@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>AI 视频制作报价</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1d2129;--sub:#6b7280;--line:#e5e7eb;--brand:#3b5bdb;--brand-soft:#e8edff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header{background:linear-gradient(135deg,#3b5bdb,#5f3dc4);color:#fff;border-radius:16px;padding:22px 18px;margin-bottom:14px}
+header h1{font-size:22px;font-weight:700}
+header p{font-size:13px;opacity:.85;margin-top:6px}
+.card{background:var(--card);border-radius:14px;padding:16px 14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{font-size:16px;font-weight:700;margin-bottom:4px}
+.hint{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.seg{display:flex;background:#f1f3f5;border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;padding:8px 0;font-size:14px;border-radius:8px;color:var(--sub);font-family:inherit}
+.seg button.on{background:#fff;color:var(--brand);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.plan{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.plan.mid{border-color:var(--brand);background:var(--brand-soft)}
+.plan .top{display:flex;justify-content:space-between;align-items:baseline}
+.plan .name{font-size:16px;font-weight:700}
+.plan .name small{font-size:11px;font-weight:600;color:#fff;background:var(--brand);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.plan .price{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.plan .price span{font-size:12.5px;font-weight:500;color:var(--sub)}
+.plan .fit{font-size:13px;color:var(--sub);margin:4px 0 8px}
+.plan ul{list-style:none;font-size:13.5px}
+.plan li{padding-left:18px;position:relative;margin:3px 0}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--sub);font-size:12.5px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{display:flex;flex-direction:column;font-size:12.5px;color:var(--sub);gap:4px}
+input,select{font-family:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-gradient(135deg,#999 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.result{margin-top:14px;background:var(--brand);color:#fff;border-radius:12px;padding:14px;text-align:center}
+.result .big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.result .s{font-size:12.5px;opacity:.85}
+.steps{counter-reset:s;list-style:none}
+.steps li{counter-increment:s;position:relative;padding-left:30px;margin:8px 0;font-size:14px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps li span{display:block;font-size:12.5px;color:var(--sub)}
+.notes{font-size:13px;color:var(--sub);list-style:none}
+.notes li{padding-left:12px;position:relative;margin:5px 0}
+.notes li::before{content:"·";position:absolute;left:0;font-weight:700}
+footer{text-align:center;font-size:11.5px;color:var(--sub);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 视频制作报价</h1>
+  <p>按成片时长计价 · 含 6% 增值税发票<br>报价日期 2026-12-29 · 有效期 30 天</p>
+</header>
+
+<section class="card">
+  <h2>套餐与每分钟价格</h2>
+  <p class="hint">选择成片清晰度查看价格</p>
+  <div class="seg" id="resSeg">
+    <button data-r="0">720P</button><button data-r="1" class="on">1080P</button><button data-r="2">4K</button>
+  </div>
+  <div id="plans"></div>
+</section>
+
+<section class="card">
+  <h2>价格总览（元/分钟，含税）</h2>
+  <table>
+    <tr><th>套餐</th><th>720P</th><th>1080P</th><th>4K</th></tr>
+    <tr><td>简单</td><td>¥1,200</td><td>¥1,400</td><td>¥1,600</td></tr>
+    <tr><td>标准</td><td>¥3,900</td><td>¥4,300</td><td>¥4,700</td></tr>
+    <tr><td>复杂</td><td>¥9,200</td><td>¥10,000</td><td>¥10,900</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>估算您的项目费用</h2>
+  <p class="hint">3 分钟及以上的项目享 9 折，最终价格以正式报价单为准</p>
+  <div class="form">
+    <label>成片时长（分钟）<input id="cMin" type="number" inputmode="decimal" min="0.5" step="0.5" value="1"></label>
+    <label>清晰度<select id="cRes"><option value="0">720P</option><option value="1" selected>1080P</option><option value="2">4K</option></select></label>
+    <label style="grid-column:1/-1">套餐<select id="cTier"><option value="0">简单</option><option value="1" selected>标准</option><option value="2">复杂</option></select></label>
+  </div>
+  <div class="result">
+    <div class="s">预估费用（含税）</div>
+    <div class="big" id="cTotal">—</div>
+    <div class="s" id="cDetail"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>制作流程</h2>
+  <ol class="steps">
+    <li>需求沟通<span>确认内容、风格、时长和交付规格</span></li>
+    <li>脚本与分镜<span>提交脚本和分镜，确认后开始制作</span></li>
+    <li>角色与场景设定<span>生成角色定妆图和场景图，保证全片一致</span></li>
+    <li>AI 视频生成与剪辑<span>逐镜头生成，剪辑、配音、配乐、字幕</span></li>
+    <li>交付首版与修改<span>按套餐包含的轮次修改，确认后交付成片</span></li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>说明</h2>
+  <ul class="notes">
+    <li>价格按成片时长计算，不足 1 分钟按 1 分钟计。</li>
+    <li>修改指在已确认的脚本和分镜范围内调整。更换脚本、风格或大幅改动镜头，按新增工作量另行报价。</li>
+    <li>超出套餐包含的修改轮次，另行计费。</li>
+    <li>不含真人演员、实拍素材、商用音乐和字体的版权费用，如需可代为采购。</li>
+    <li>AI 生成内容存在随机性，我们会多次生成并挑选效果最好的镜头。</li>
+  </ul>
+</section>
+
+<footer>本页为报价参考，最终以双方确认的报价单为准</footer>
+</div>
+
+<script>
+(function(){
+var RES=["720P","1080P","4K"];
+var P=[
+  {n:"简单",q:[1200,1400,1600],fit:"产品展示、口播、氛围短片",inc:["单场景，1–2 个角色","镜头运动简单","含 1 轮修改","约 1–2 个工作日出首版"]},
+  {n:"标准",q:[3900,4300,4700],fit:"剧情短片、漫剧、品牌故事",inc:["多场景，3–5 个角色保持一致","有对白和动作戏","2 人团队协作","含 2 轮修改","约 3 个工作日出首版"],hot:1},
+  {n:"复杂",q:[9200,10000,10900],fit:"广告片、影视级短片",inc:["角色和产品高度一致","打斗、特效、复杂运镜","3 人团队协作","含 3 轮修改","约 4–5 个工作日出首版"]}
+];
+var res=1;
+function y(v){return "¥"+v.toLocaleString("zh-CN");}
+function $(i){return document.getElementById(i);}
+function render(){
+  $("plans").innerHTML=P.map(function(p){
+    return '<div class="plan'+(p.hot?' mid':'')+'"><div class="top"><div class="name">'+p.n+(p.hot?'<small>常用</small>':'')+'</div><div class="price">'+y(p.q[res])+'<span> /分钟</span></div></div><div class="fit">适合：'+p.fit+'</div><ul>'+p.inc.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>';
+  }).join("");
+  var m=Math.max(1,Math.ceil(parseFloat($("cMin").value)||1));
+  var t=+$("cTier").value, r=+$("cRes").value, per=P[t].q[r];
+  var d=m>=3?0.9:1, tot=Math.ceil(per*m*d/100)*100;
+  $("cTotal").textContent=y(tot);
+  $("cDetail").textContent=P[t].n+" · "+RES[r]+" · "+y(per)+"/分钟 × "+m+" 分钟"+(d<1?" × 9 折":"");
+}
+$("resSeg").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return; res=+b.dataset.r;
+  [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);}); render();
+});
+["cMin","cTier","cRes"].forEach(function(i){$(i).addEventListener("input",render);$(i).addEventListener("change",render);});
+render();
+})();
+</script>
+</body>
+</html>
